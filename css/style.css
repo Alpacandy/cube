@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+.app { display: grid; grid-template-columns: 1fr 360px; min-height: 100vh; }
+.viewport { padding: 16px; }
+#cube-canvas { width: 100%; height: calc(100vh - 32px); border-radius: 12px; overflow: hidden; background: #020617; }
+.panel { border-left: 1px solid #334155; padding: 16px; background: #111827; }
+h1 { margin-top: 0; font-size: 20px; }
+.row { margin: 12px 0; }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+button, select, input { background: #1e293b; color: #f8fafc; border: 1px solid #475569; border-radius: 8px; padding: 8px 10px; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.move-row, .speed-row { display: grid; gap: 8px; align-items: center; }
+.move-row { grid-template-columns: 1fr 70px 80px 64px; }
+.status { background: #0b1220; border: 1px solid #334155; border-radius: 8px; padding: 10px; font-size: 14px; line-height: 1.5; }
+.steps h2 { font-size: 16px; margin: 12px 0 8px; }
+#stepsList { max-height: 260px; overflow: auto; padding-left: 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+#stepsList li.current { color: #22d3ee; font-weight: 700; }
+@media (max-width: 980px) {
+  .app { grid-template-columns: 1fr; }
+  .panel { border-left: 0; border-top: 1px solid #334155; }
+  #cube-canvas { height: 58vh; }
+}
