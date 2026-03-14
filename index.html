@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三阶魔方 Demo</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="viewport">
+      <div id="cube-canvas"></div>
+    </section>
+    <aside class="panel">
+      <h1>三阶可交互魔方</h1>
+      <div class="row buttons">
+        <button id="resetBtn">重置魔方</button>
+        <button id="scrambleBtn">随机打乱</button>
+      </div>
+      <div class="row buttons">
+        <button id="solveBtn">开始还原</button>
+        <button id="pauseBtn">暂停</button>
+        <button id="stepBtn">单步执行</button>
+      </div>
+
+      <div class="row move-row">
+        <label for="moveFace">手动转动</label>
+        <select id="moveFace">
+          <option>U</option><option>D</option><option>F</option>
+          <option>B</option><option>L</option><option>R</option>
+        </select>
+        <select id="moveModifier">
+          <option value="">90°</option>
+          <option value="'">-90°</option>
+          <option value="2">180°</option>
+        </select>
+        <button id="applyMoveBtn">执行</button>
+      </div>
+
+      <div class="row speed-row">
+        <label for="speedRange">速度：<span id="speedText">1.0x</span></label>
+        <input id="speedRange" type="range" min="0.5" max="3" step="0.1" value="1" />
+      </div>
+
+      <section class="status" id="status"></section>
+      <section class="steps">
+        <h2>步骤队列</h2>
+        <ol id="stepsList"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
